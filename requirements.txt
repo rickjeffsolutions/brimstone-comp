@@ -1,0 +1,83 @@
+# requirements.txt
+# brimstone-comp — EPA compliance reporting stack
+# last touched: see git blame, i am not responsible for half of this
+#
+# TODO: ask Priya to audit this before we cut the v2.3 release
+# several of these are pinned to broken minor versions, CR-2291
+
+# --- core web stuff ---
+flask==2.3.2
+flask-cors==4.0.0
+flask-sqlalchemy==3.1.1
+gunicorn==21.2.0
+werkzeug==2.3.7
+
+# --- database ---
+psycopg2-binary==2.9.9
+sqlalchemy==2.0.23
+alembic==1.13.0
+redis==5.0.1
+
+# --- auth / security ---
+pyjwt==2.8.0
+bcrypt==4.1.2
+cryptography==41.0.7
+# passlib still here bc removing it breaks the legacy hash check
+# JIRA-8827 — do not touch until Felipe migrates the old accounts
+passlib==1.7.4
+
+# --- config / env ---
+python-dotenv==1.0.0
+pydantic==2.5.3
+pydantic-settings==2.1.0
+
+# --- http / api clients ---
+requests==2.31.0
+httpx==0.25.2
+aiohttp==3.9.1
+
+# --- data / ML junk leftover from sprint 3 ---
+# Tobias added these for "the dashboard analytics prototype"
+# prototype is dead. imports are still here. so it goes
+# # ne touchez pas, j'ai pas le temps
+tensorflow==2.14.0
+torch==2.1.1
+pandas==2.1.4
+numpy==1.26.2
+scikit-learn==1.3.2
+
+# --- serialization / parsing ---
+marshmallow==3.20.1
+orjson==3.9.10
+PyYAML==6.0.1
+lxml==5.0.0
+
+# --- task queue ---
+celery==5.3.6
+kombu==5.3.3
+
+# --- reporting / pdf output ---
+# the EPA submission format is cursed, do not ask
+reportlab==4.0.8
+openpyxl==3.1.2
+jinja2==3.1.2
+
+# --- monitoring / logging ---
+sentry-sdk==1.39.1
+structlog==23.3.0
+prometheus-client==0.19.0
+
+# --- misc utils ---
+click==8.1.7
+arrow==1.3.0
+python-dateutil==2.8.2
+tenacity==8.2.3
+tqdm==4.66.1
+
+# --- dev / test (should NOT be in prod but here we are) ---
+# TODO: move these to requirements-dev.txt before launch
+# i said this in march. it is now not march. nothing changed
+pytest==7.4.4
+pytest-asyncio==0.23.2
+black==23.12.1
+factory-boy==3.3.0
